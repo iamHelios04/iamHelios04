@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="184" viewBox="0 0 1080 184" role="img" aria-label="The silent camera · Open a fictional log investigation">
+<title>The silent camera · Open a fictional log investigation</title>
+<defs>
+<linearGradient id="spectrum" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#28ffe3"/><stop offset=".23" stop-color="#4bcaff"/><stop offset=".47" stop-color="#ac84ff"/><stop offset=".7" stop-color="#ff5aca"/><stop offset="1" stop-color="#ffb94c"/></linearGradient>
+<linearGradient id="dark" x2="1" y2=".65"><stop stop-color="#091225"/><stop offset=".55" stop-color="#181336"/><stop offset="1" stop-color="#0e1130"/></linearGradient>
+<radialGradient id="sky"><stop stop-color="#b946fc" stop-opacity=".54"/><stop offset="1" stop-color="#6f24ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="mint"><stop stop-color="#0cfef5" stop-opacity=".28"/><stop offset="1" stop-color="#18acff" stop-opacity="0"/></radialGradient>
+<style>
+@keyframes pulse{50%{opacity:.24}}
+@keyframes scan{0%{transform:translateY(-43px)}100%{transform:translateY(43px)}}
+@keyframes scroll{to{stroke-dashoffset:-120}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes appear{0%,8%{opacity:0} 22%,100%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.glint{animation:pulse 2.7s ease-in-out infinite}
+.sweep{animation:scroll 3s linear infinite}
+.scanner{animation:scan 3s ease-in-out infinite alternate}
+.turn{animation:spin 12s linear infinite}
+.cursor{animation:pulse 1s steps(2) infinite}
+.line1{animation:appear 1.1s both}.line2{animation:appear 1.1s .32s both}.line3{animation:appear 1.1s .64s both}
+}
+</style></defs>
+<rect width="1080" height="184" fill="url(#dark)" rx="16"/><circle cx="900" cy="110" r="260" fill="url(#sky)"/><text x="38" y="53" fill="#ff97dc" font-size="24" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="start">CASE 04    /    03:17:06</text><text x="36" y="113" fill="#fff9ff" font-size="49" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">The silent camera</text><text x="39" y="156" fill="#8af3ff" font-size="22" font-weight="500" font-family="Menlo,Consolas,monospace" text-anchor="start">Two decisions   ·   One hidden emblem   →</text><g transform="translate(880 93)" fill="none" stroke="#fb79de" stroke-width="3"><path d="M-116 -38V-61H-91M116 -38V-61H91M-116 38V61H-91M116 38V61H91"/><path d="M-94 0Q0 -93 94 0Q0 93 -94 0Z" fill="#170f34"/><circle r="35" stroke="#53f8fb"/><circle r="24" stroke-dasharray="2 5" stroke-width="9" stroke="#7ecbff" class="turn"/><circle r="9" fill="#ff8bdf"/><path d="M-131 0H131" class="scanner" stroke="#4cffff"/></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="150" viewBox="0 0 1080 150">
+<title>Open the GitHub project index</title>
+<rect width="1080" height="150" rx="16" fill="#080e21"/>
+<text x="42" y="64" fill="#55ffd4" font-family="monospace" font-size="28">suraj@helios:~$ git log --stat</text>
+<text x="42" y="116" fill="#ffce69" font-family="monospace" font-size="26">Browse public repositories →</text>
+<path d="M637 76H723L756 33L798 124L838 47L857 76H1030" fill="none" stroke="#39dfff" stroke-width="5"/>
+</svg>

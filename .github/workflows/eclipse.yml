@@ -24,11 +24,11 @@ jobs:
         run: python3 scripts/eclipse.py --refresh
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Save only the new banner
+      - name: Save the banner and activity chart
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- assets/helios.svg
+          git add -- assets/helios.svg assets/pulse.svg
           if ! git diff --cached --quiet; then
             git commit -m "Update Helios contribution ring"
             git push
