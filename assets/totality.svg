@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="320" viewBox="0 0 460 320">
+<defs><radialGradient id="flare"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ffa132"/><stop offset="1" stop-color="#ff4811" stop-opacity="0"/></radialGradient></defs>
+<rect width="460" height="320" rx="20" fill="#070b14"/>
+<g transform="translate(230 127)">
+<circle r="126" fill="url(#flare)"/>
+<circle r="102" stroke="#ffd47c" stroke-width="10" stroke-dasharray="2 6.01" fill="none"/>
+<path d="M-160 0H160M0 -111V110M-108 49L108 -49" stroke="#ffa132"/>
+<circle r="69" fill="#070b14" stroke="#fff1ce" stroke-width="4"/>
+<path d="M-28 -30V30M28 -30V30M-28 0H28" fill="none" stroke="#ffb36a" stroke-width="10"/>
+<circle cx="-62" cy="29" r="27" fill="url(#flare)"/>
+</g>
+<text x="230" y="277" text-anchor="middle" fill="#ffd795" font-size="25" font-family="monospace" letter-spacing="8">TOTALITY</text>
+</svg>

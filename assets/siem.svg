@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300" role="img" aria-label="OpenHomeSIEM">
+<defs>
+<radialGradient id="glow"><stop stop-color="#007b77" stop-opacity=".58"/><stop offset="1" stop-color="#007b77" stop-opacity="0"/></radialGradient>
+<linearGradient id="line" x2=".1" y2="1"><stop stop-color="#fffcf6"/><stop offset="1" stop-color="#64f5db"/></linearGradient>
+<style>@keyframes drift{50%{transform:translateY(-7px)}}@media (prefers-reduced-motion:no-preference){.device{animation:drift 4s ease-in-out infinite}}</style>
+</defs>
+<rect width="440" height="300" rx="16" fill="#090e19"/>
+<circle cx="220" cy="120" r="208" fill="url(#glow)"/>
+<g stroke="#64f5db" fill="none">
+<path d="M140 92h2" stroke-width="2" opacity="0.25"/>
+<path d="M222 137h2" stroke-width="2" opacity="0.27"/>
+<path d="M54 20h2" stroke-width="2" opacity="0.38"/>
+<path d="M168 219h2" stroke-width="2" opacity="0.65"/>
+<path d="M50 71h2" stroke-width="2" opacity="0.43"/>
+<path d="M204 85h2" stroke-width="2" opacity="0.55"/>
+<path d="M74 82h2" stroke-width="2" opacity="0.30"/>
+<path d="M33 179h2" stroke-width="2" opacity="0.56"/>
+<path d="M159 64h2" stroke-width="2" opacity="0.27"/>
+<path d="M168 175h2" stroke-width="2" opacity="0.59"/>
+<path d="M210 37h2" stroke-width="2" opacity="0.58"/>
+<path d="M192 186h2" stroke-width="2" opacity="0.37"/>
+<path d="M147 60h2" stroke-width="2" opacity="0.31"/>
+<path d="M163 37h2" stroke-width="2" opacity="0.63"/>
+<path d="M300 91h2" stroke-width="2" opacity="0.20"/>
+<path d="M169 161h2" stroke-width="2" opacity="0.52"/>
+<path d="M179 210h2" stroke-width="2" opacity="0.43"/>
+<path d="M231 123h2" stroke-width="2" opacity="0.47"/>
+<path d="M240 130h2" stroke-width="2" opacity="0.27"/>
+<path d="M176 81h2" stroke-width="2" opacity="0.57"/>
+<path d="M42 35h2" stroke-width="2" opacity="0.22"/>
+<path d="M340 86h2" stroke-width="2" opacity="0.43"/>
+<path d="M351 135h2" stroke-width="2" opacity="0.52"/>
+<path d="M94 187h2" stroke-width="2" opacity="0.29"/>
+<path d="M231 66h2" stroke-width="2" opacity="0.49"/>
+<path d="M245 85h2" stroke-width="2" opacity="0.28"/>
+<path d="M243 206h2" stroke-width="2" opacity="0.46"/>
+<path d="M344 157h2" stroke-width="2" opacity="0.29"/>
+<path d="M185 40h2" stroke-width="2" opacity="0.58"/>
+<path d="M382 73h2" stroke-width="2" opacity="0.32"/>
+<path d="M318 172h2" stroke-width="2" opacity="0.59"/>
+<path d="M82 99h2" stroke-width="2" opacity="0.62"/>
+<path d="M168 132h2" stroke-width="2" opacity="0.21"/>
+<path d="M202 193h2" stroke-width="2" opacity="0.24"/>
+<path d="M166 203h2" stroke-width="2" opacity="0.50"/>
+<path d="M187 19h2" stroke-width="2" opacity="0.35"/>
+<path d="M184 54h2" stroke-width="2" opacity="0.55"/>
+<path d="M230 173h2" stroke-width="2" opacity="0.51"/>
+<path d="M59 90h2" stroke-width="2" opacity="0.48"/>
+<path d="M247 89h2" stroke-width="2" opacity="0.26"/>
+<path d="M215 168h2" stroke-width="2" opacity="0.63"/>
+<path d="M189 161h2" stroke-width="2" opacity="0.20"/>
+<path d="M42 131h2" stroke-width="2" opacity="0.28"/>
+<path d="M205 89h2" stroke-width="2" opacity="0.46"/>
+<path d="M244 68h2" stroke-width="2" opacity="0.39"/>
+<path d="M20 38V20h18m364 0h18v18M20 204v18h18m364 0h18v-18" opacity=".55"/>
+<g class="device">
+<path d="M100 154l120 -52 120 52 -120 52Z" fill="#0a1e25" fill-opacity=".68" stroke-width="2"/>
+<path d="M134 174v5" stroke-width="4"/>
+<path d="M146 179v5" stroke-width="4"/>
+<path d="M158 184v5" stroke-width="4"/>
+<path d="M170 189v5" stroke-width="4"/>
+<path d="M100 131l120 -52 120 52 -120 52Z" fill="#0a1e25" fill-opacity=".68" stroke-width="2"/>
+<path d="M134 151v5" stroke-width="4"/>
+<path d="M146 156v5" stroke-width="4"/>
+<path d="M158 161v5" stroke-width="4"/>
+<path d="M170 166v5" stroke-width="4"/>
+<path d="M100 108l120 -52 120 52 -120 52Z" fill="#0a1e25" fill-opacity=".68" stroke-width="2"/>
+<path d="M134 128v5" stroke-width="4"/>
+<path d="M146 133v5" stroke-width="4"/>
+<path d="M158 138v5" stroke-width="4"/>
+<path d="M170 143v5" stroke-width="4"/>
+<path d="M100 85l120 -52 120 52 -120 52Z" fill="#0a1e25" fill-opacity=".68" stroke-width="2"/>
+<path d="M134 105v5" stroke-width="4"/>
+<path d="M146 110v5" stroke-width="4"/>
+<path d="M158 115v5" stroke-width="4"/>
+<path d="M170 120v5" stroke-width="4"/>
+<ellipse cx="220" cy="85" rx="60" ry="26" stroke-dasharray="3 4"/><ellipse cx="220" cy="85" rx="38" ry="16"/><path d="M180 86H202L212 68L221 100L236 37L243 76H268" stroke="url(#line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g>
+<text x="220" y="269" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="31" fill="#f7f7ff">OpenHomeSIEM</text></svg>
