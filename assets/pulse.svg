@@ -3,22 +3,22 @@
 <rect width="1080" height="350" rx="16" fill="#080e21"/>
 <g font-family="Menlo,Consolas,monospace">
 <text x="39" y="48" font-size="22" fill="#81f9ec">GITHUB  /  28 DAYS</text>
-<text x="1040" y="48" text-anchor="end" font-size="22" fill="#cedaff">THROUGH 17 Dec 2026 UTC</text>
+<text x="1040" y="48" text-anchor="end" font-size="22" fill="#cedaff">THROUGH 18 Dec 2026 UTC</text>
 <text x="155" y="119" text-anchor="middle" font-size="52" font-weight="700" fill="#4effdd">6</text>
 <text x="155" y="154" font-size="21" fill="#e6edf3" text-anchor="middle">PUBLIC REPOS</text>
 <text x="411" y="119" text-anchor="middle" font-size="52" font-weight="700" fill="#5cbcff">1</text>
 <text x="411" y="154" font-size="21" fill="#e6edf3" text-anchor="middle">FOLLOWERS</text>
-<text x="667" y="119" text-anchor="middle" font-size="52" font-weight="700" fill="#cf89ff">5</text>
+<text x="667" y="119" text-anchor="middle" font-size="52" font-weight="700" fill="#cf89ff">16</text>
 <text x="667" y="154" font-size="21" fill="#e6edf3" text-anchor="middle">CONTRIBUTIONS</text>
-<text x="923" y="119" text-anchor="middle" font-size="52" font-weight="700" fill="#ffad5b">1</text>
+<text x="923" y="119" text-anchor="middle" font-size="52" font-weight="700" fill="#ffad5b">2</text>
 <text x="923" y="154" font-size="21" fill="#e6edf3" text-anchor="middle">ACTIVE DAYS</text>
 <rect x="40" y="292" width="26" height="2" fill="#5b6481"/>
 <rect x="76" y="292" width="26" height="2" fill="#5b6481"/>
 <rect x="112" y="292" width="26" height="2" fill="#5b6481"/>
 <rect x="148" y="292" width="26" height="2" fill="#5b6481"/>
 <rect x="184" y="292" width="26" height="2" fill="#5b6481"/>
-<rect x="220" y="292" width="26" height="2" fill="#5b6481"/>
-<rect x="256" y="190.00" width="26" height="104.00" rx="3" fill="#4effdd"/>
+<rect x="220" y="246.73" width="26" height="47.27" rx="3" fill="#4effdd"/>
+<rect x="256" y="292" width="26" height="2" fill="#5b6481"/>
 <rect x="292" y="292" width="26" height="2" fill="#5b6481"/>
 <rect x="328" y="292" width="26" height="2" fill="#5b6481"/>
 <rect x="364" y="292" width="26" height="2" fill="#5b6481"/>
@@ -39,9 +39,9 @@
 <rect x="904" y="292" width="26" height="2" fill="#5b6481"/>
 <rect x="940" y="292" width="26" height="2" fill="#5b6481"/>
 <rect x="976" y="292" width="26" height="2" fill="#5b6481"/>
-<rect x="1012" y="292" width="26" height="2" fill="#5b6481"/>
-<text x="40" y="328" fill="#4effdd" font-size="19">20 Nov</text>
-<text x="292" y="328" fill="#5cbcff" font-size="19">27 Nov</text>
-<text x="544" y="328" fill="#cf89ff" font-size="19">04 Dec</text>
-<text x="796" y="328" fill="#ffad5b" font-size="19">11 Dec</text>
+<rect x="1012" y="190.00" width="26" height="104.00" rx="3" fill="#ffad5b"/>
+<text x="40" y="328" fill="#4effdd" font-size="19">21 Nov</text>
+<text x="292" y="328" fill="#5cbcff" font-size="19">28 Nov</text>
+<text x="544" y="328" fill="#cf89ff" font-size="19">05 Dec</text>
+<text x="796" y="328" fill="#ffad5b" font-size="19">12 Dec</text>
 </g></svg>
