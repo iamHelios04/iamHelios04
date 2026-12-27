@@ -1,9 +1,8 @@
 """Draw the Helios banner. Run with --refresh in Actions, or without it for the original art."""
-from circuit import race
 from datetime import datetime, timedelta, timezone
 from html import escape
 import json
-from math import sin, cos, tau, pi, log2
+from math import hypot, sin, cos, tau, pi, log2
 import os
 from pathlib import Path
 import random
@@ -27,11 +26,11 @@ def contributions(today):
         repositories(privacy:PUBLIC, ownerAffiliations:[OWNER]) { totalCount }
         followers { totalCount }
         contributionsCollection(from:$start,to:$end) {
-        contributionCalendar { weeks { contributionDays { date contributionCount contributionLevel } } }
+        contributionCalendar { weeks { contributionDays { date contributionCount } } }
       } }
     }"""
-    variables = dict(login=USER, start=f'{today-timedelta(days=365)}T00:00:00Z',
-                     end=f'{today-timedelta(days=1)}T23:59:59Z')
+    variables = dict(login=USER, start=f'{today-timedelta(days=29)}T00:00:00Z',
+                     end=f'{today}T00:00:00Z')
     req = Request('https://api.github.com/graphql',
                   json.dumps(dict(query=query, variables=variables)).encode(),
                   {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Content-Type': 'application/json'})
@@ -41,7 +40,7 @@ def contributions(today):
         raise RuntimeError('Unable to read contribution calendar')
     user = data['data']['user']
     weeks = user['contributionsCollection']['contributionCalendar']['weeks']
-    return calendar(today, weeks), int(user['repositories']['totalCount']), int(user['followers']['totalCount']), weeks
+    return calendar(today, weeks), int(user['repositories']['totalCount']), int(user['followers']['totalCount'])
 
 
 def draw(counts=None, through=None):
@@ -153,7 +152,7 @@ def draw(counts=None, through=None):
     return '\n'.join(svg) + '\n'
 
 
-def telemetry(counts=None, through=None, repos=None, followers=None, weeks=None):
+def telemetry(counts=None, through=None, repos=None, followers=None):
     """The public fallback intentionally contains no invented GitHub metrics."""
     if counts is None:
         return """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="150" viewBox="0 0 1080 150">
@@ -164,40 +163,125 @@ def telemetry(counts=None, through=None, repos=None, followers=None, weeks=None)
 <path d="M637 76H723L756 33L798 124L838 47L857 76H1030" fill="none" stroke="#39dfff" stroke-width="5"/>
 </svg>
 """
-    colors = ['#4effdd', '#5cbcff', '#cf89ff', '#ffad5b']
-    cells = [(repos,'PUBLIC REPOS'),(followers,'FOLLOWERS'),(sum(counts),'CONTRIBUTIONS'),
-             (sum(n>0 for n in counts),'ACTIVE DAYS')]
-    out = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="626" viewBox="0 0 1080 626">
-<title>GitHub activity over 365 days and the last 28 days</title>''',
-           race(weeks, through), '''<g transform="translate(0 276)">
-<rect width="1080" height="350" rx="16" fill="#080e21"/>
-<g font-family="Menlo,Consolas,monospace">
-<text x="39" y="48" font-size="22" fill="#81f9ec">GITHUB  /  28 DAYS</text>''',
-           f'<text x="1040" y="48" text-anchor="end" font-size="22" fill="#cedaff">THROUGH {through:%d %b %Y} UTC</text>']
-    for i,(value,label) in enumerate(cells):
-        x = 155+i*256
-        out.append(f'<text x="{x}" y="119" text-anchor="middle" font-size="52" font-weight="700" fill="{colors[i]}">{value}</text>')
-        out.append(f'<text x="{x}" y="154" font-size="21" fill="#e6edf3" text-anchor="middle">{label}</text>')
-    peak = max(max(counts), 1)
-    for i, n in enumerate(counts):
-        h = 104*n/peak
-        x = 40 + i*36
-        if n:
-            out.append(f'<rect x="{x}" y="{294-h:.2f}" width="26" height="{h:.2f}" rx="3" fill="{colors[i//7]}"/>')
+    colors = ['#55ffe1', '#60ceff', '#e3a0ff', '#ffbe67']
+    cells = [(repos, 'PUBLIC REPO'), (followers, 'FOLLOWER'),
+             (sum(counts), 'CONTRIBUTION'), (sum(n > 0 for n in counts), 'ACTIVE DAY')]
+    icons = [
+        'M18 20V4H6Q3 4 3 7V19Q3 16 6 16H18M3 19Q3 22 6 22H8M13 22H18M8 4V11L10.5 9L13 11V4',
+        'M11 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M3 21Q3 15 11 15T19 21M18 5a4 4 0 0 1 0 7M20 16Q23 17 23 21',
+        'M1 12H6M18 12H23M12 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12',
+        'M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5M7 3V7M17 3V7M3 10H21M8 15L11 18L16 13',
+    ]
+    out = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="414" viewBox="0 0 1080 414" role="img" aria-labelledby="title desc">
+<title id="title">GitHub activity over the last 28 complete days</title>
+<defs>
+ <clipPath id="frame"><rect width="1080" height="414" rx="20"/></clipPath>
+ <linearGradient id="sky" x2="0" y2="1">
+  <stop stop-color="#070e28"/><stop offset=".36" stop-color="#11153b"/><stop offset=".61" stop-color="#402578"/>
+  <stop offset=".79" stop-color="#ea5085"/><stop offset="1" stop-color="#ffb568"/>
+ </linearGradient>
+ <linearGradient id="spectrum">
+  <stop stop-color="#2fffe6"/><stop offset=".32" stop-color="#49baff"/><stop offset=".56" stop-color="#ba87ff"/>
+  <stop offset=".78" stop-color="#ff709d"/><stop offset="1" stop-color="#ffca6b"/>
+ </linearGradient>
+ <radialGradient id="dawn">
+  <stop stop-color="#fff697"/><stop offset=".21" stop-color="#ff822d"/><stop offset=".52" stop-color="#f74278" stop-opacity=".79"/><stop offset="1" stop-color="#ee2fa2" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="blue">
+  <stop stop-color="#00e6ff"/><stop offset=".49" stop-color="#007be9" stop-opacity=".7"/><stop offset="1" stop-color="#0533b6" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffffd2"/><stop offset=".56" stop-color="#ffcf5a"/><stop offset="1" stop-color="#ff6164"/></linearGradient>
+ <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#312170"/><stop offset="1" stop-color="#101236"/></linearGradient>
+ <linearGradient id="front" x2="0" y2="1"><stop stop-color="#141844"/><stop offset="1" stop-color="#080e24"/></linearGradient>
+ <path id="star" d="M0-7Q.7-1 6 0Q1 .7 0 7Q-.7 1-6 0Q-1-.7 0-7"/>
+ <style>
+ @media (prefers-reduced-motion:no-preference) {
+  .spark {animation:glint 4s ease-in-out infinite alternate}
+  .light {animation:glint 8s ease-in-out infinite alternate}
+  .meteor {animation:shoot 12s linear infinite}
+ }
+ @keyframes glint {from{opacity:.44}to{opacity:1}}
+ @keyframes shoot {0%,9%,100%{opacity:0}2%,6%{opacity:1}0%{transform:translate(0,0)}9%,100%{transform:translate(-230px,66px)}}
+ </style>''']
+    add = out.append
+    bases = ["#0caaac", "#286bff", "#a232ed", "#ff4c72"]
+    for i, color in enumerate(colors):
+        add(f'<linearGradient id="week{i}" x2="0" y2="1"><stop stop-color="{color}"/><stop offset="1" stop-color="{bases[i]}"/></linearGradient>')
+    add('</defs>')
+    add(f'<desc id="desc">{repos} public repositories, {followers} followers. {sum(counts)} contributions over {cells[-1][0]} active days through {through} UTC.</desc>')
+    add('''<g clip-path="url(#frame)" font-family="Menlo,Consolas,monospace">
+<rect width="1080" height="414" fill="url(#sky)"/>
+<ellipse cx="30" cy="282" rx="610" ry="270" fill="url(#blue)" opacity=".85"/>
+<ellipse cx="1048" cy="259" rx="410" ry="215" fill="url(#dawn)" opacity=".52"/>
+<ellipse cx="455" cy="314" rx="338" ry="149" fill="url(#dawn)"/>
+<circle cx="455" cy="306" r="122" fill="url(#dawn)" class="light"/>
+<circle cx="455" cy="306" r="58" stroke="#ffce93" stroke-opacity=".5" fill="none"/>
+<circle cx="455" cy="306" r="47" fill="url(#sun)"/>
+<path d="M409 298H501M409 305H501M410 313H500" stroke="#fc774e" stroke-width="2"/>
+<path d="M413 321H497M419 330H491" stroke="#ef577c" stroke-width="4"/>''')
+    peak = max(1, max(counts))
+    labels = [(54+i*36, 341-136*n/peak) for i,n in enumerate(counts) if n]
+    rng = random.Random(28)
+    for i in range(100):
+        x, y = rng.randrange(1080), rng.randrange(176, 290)
+        if hypot((x-455)/1.3, y-306) < 56:
+            continue
+        if any(abs(x-lx) < 24 and abs(y-ly) < 18 for lx, ly in labels):
+            continue
+        if i % 10 == 0:
+            add(f'<use href="#star" x="{x}" y="{y}" fill="#fff6e9" class="spark" style="animation-delay:-{i*.08:.1f}s"/>')
         else:
-            out.append(f'<rect x="{x}" y="292" width="26" height="2" fill="#5b6481"/>')
+            add(f'<circle cx="{x}" cy="{y}" r="{rng.choice((.6,.9,1.2))}" fill="#fff" opacity="{rng.uniform(.35,.9):.2f}"/>')
+    add('''<g class="meteor" opacity="0" fill="#fff"><path d="M570 181l95-26-94 28"/><circle cx="571" cy="182" r="2"/></g>
+<path d="M0 279L89 240L149 282L252 252L351 291L384 288L429 315L507 310L584 265L655 293L734 247L773 278L878 225L932 264L1033 240L1080 267V414H0Z" fill="#452879" opacity=".65"/>
+<path d="M0 276L46 258L78 272L155 227L239 291L286 277L356 312L373 305L455 341L534 309L625 250L651 263L686 246L755 294L844 264L866 266L958 220L1080 287V414H0Z" fill="url(#ridge)"/>
+<path d="M0 276L46 258L78 272L155 227L239 291L286 277L356 312L373 305L455 341L534 309L625 250L651 263L686 246L755 294L844 264L866 266L958 220L1080 287" fill="none" stroke="url(#spectrum)" stroke-width="2"/>
+<path d="M155 228L239 291L201 274L190 275L173 256L177 269ZM286 278L356 312L312 299Z" fill="#a469d5"/>
+<path d="M155 228L73 278L126 257L121 271Z" fill="#2976bd"/>
+<path d="M625 251L534 309L588 285L581 295ZM686 247L638 273L665 265L661 275ZM958 221L867 267L915 253L906 270Z" fill="#b65ab7"/>
+<path d="M0 278L56 299L118 282L184 314L216 307L278 326L305 319L383 340L464 351L549 328L592 333L685 291L719 308L770 300L845 316L878 301L898 306L984 263L1013 274L1080 248V414H0Z" fill="url(#front)"/>
+<path d="M0 309L139 334L173 329L232 342L266 339L356 355H546L669 340L731 324L863 339L948 313L986 319L1080 291V414H0Z" fill="#080e24"/>
+<path d="M0 2H1080" stroke="url(#spectrum)" stroke-width="5"/>
+<path d="M38 39H49L55 24L64 53L71 34L76 39H88" stroke="#58ffdf" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="47" fill="#f6f8ff" font-weight="bold" font-size="24">GITHUB ACTIVITY</text>
+<text x="350" y="47" fill="#99afe6" font-size="21">/ 28 DAYS</text>
+<path d="M38 68H1042" stroke="#5868a4" opacity=".5"/>
+<path d="M288 89V154M540 89V154M792 89V154" stroke="#667aba" opacity=".48"/>''')
+    add(f'<text x="1042" y="46" text-anchor="end" font-size="20" fill="#dbe2ff">THROUGH {through:%d %b %Y} UTC</text>')
+    for i, (value, name) in enumerate(cells):
+        x = 162 + 252*i
+        size = min(54, 235//len(str(value)))
+        offset = len(str(value))*size*.3
+        add(f'<path d="{icons[i]}" transform="translate({x-offset-21:.1f} 88) scale(1.35)" stroke="{colors[i]}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
+        add(f'<text x="{x+24}" y="123" font-weight="bold" text-anchor="middle" font-size="{size}" fill="{colors[i]}">{value}</text>')
+        label = name if value == 1 else name+'S'
+        add(f'<text x="{x}" y="156" text-anchor="middle" font-size="20" letter-spacing="1" fill="#f0f4ff">{label}</text>')
+    for i, n in enumerate(counts):
+        x, week = 54+i*36, i//7
+        day = through - timedelta(days=27-i)
+        add(f'<g><title>{day} · {n}</title>')
+        if n:
+            h = 136*n/peak
+            y = 358-h
+            add(f'<rect x="{x-14}" y="{y:.2f}" width="28" height="{h:.2f}" rx="4" fill="url(#week{week})" stroke="#070e28" stroke-width="2"/>')
+            add(f'<path d="M{x-10} {y+1:.2f}h20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>')
+            size = min(19, 44//len(str(n)))
+            add(f'<text x="{x}" y="{y-10:.2f}" text-anchor="middle" font-size="{size}" fill="#fff" font-weight="bold" stroke="#11142e" stroke-width="4" paint-order="stroke">{n}</text>')
+        else:
+            add(f'<rect x="{x-12}" y="354" width="24" height="4" rx="2" fill="{colors[week]}" opacity=".54"/>')
+        add('</g>')
     for i in range(4):
         first = through - timedelta(days=27-7*i)
-        out.append(f'<text x="{40+i*252}" y="328" fill="{colors[i]}" font-size="19">{first:%d %b}</text>')
-    out.append('</g></g></svg>')
+        add(f'<text x="{40+i*252}" y="394" fill="{colors[i]}" font-size="20" font-weight="bold">{first:%d %b}</text>')
+    add('</g></svg>')
     return '\n'.join(out) + '\n'
 
 
 if __name__ == '__main__':
     today = datetime.now(timezone.utc).date()
     through = today - timedelta(days=1)
-    counts, repos, followers, weeks = contributions(today) if '--refresh' in sys.argv else (None,None,None,None)
-    assets = {'helios': draw(counts, through), 'pulse': telemetry(counts, through, repos, followers, weeks)}
+    counts, repos, followers = contributions(today) if '--refresh' in sys.argv else (None,None,None)
+    assets = {'helios': draw(counts, through), 'pulse': telemetry(counts, through, repos, followers)}
     for name, art in assets.items():
         ElementTree.fromstring(art)
         (ROOT / f'assets/{name}.svg').write_text(art, encoding='utf-8')
