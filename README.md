@@ -125,12 +125,16 @@ I developed an education assistant with Gemini and IBM tools for the UN's Qualit
 
 ## <img src="./assets/n6.svg" width="38" alt="06"> Runtime telemetry
 
-<a href="https://github.com/iamHelios04?tab=repositories"><img src="./assets/pulse.svg" width="100%" alt="GitHub activity over 28 complete days, repositories and followers. Browse my repositories."></a>
+<a href="https://github.com/iamHelios04?tab=repositories"><img src="./assets/pulse.svg" width="100%" alt="Helios Racing car on a year of GitHub contributions, followed by my 28-day activity chart. Browse my repositories."></a>
+
+[Watch the animated lap](https://raw.githubusercontent.com/iamHelios04/iamHelios04/main/assets/pulse.svg#race) · [Play Helios Racing](https://helios-racing.onrender.com/)
 
 <details>
-<summary><code>$ read eclipse.log</code> &nbsp; What do the rays mean?</summary>
+<summary><code>$ read eclipse.log</code> &nbsp; How do the lap and the rays work?</summary>
 
-Start at twelve o'clock and move clockwise. Each ray represents one of the last 28 complete UTC days. Its length follows the day's contribution count on a logarithmic scale. The same data powers the chart above.
+The red car races through my last 365 complete UTC days. Green squares mark active days. Brighter green means more contributions. The circuit changes as I code.
+
+Start at twelve o'clock and move clockwise. Each ray represents one of the last 28 complete UTC days. Its length follows the day's contribution count on a logarithmic scale. The same 28 days power the bar chart above.
 
 [Python renderer](./scripts/eclipse.py) · [Daily refresh history](https://github.com/iamHelios04/iamHelios04/actions/workflows/eclipse.yml)
 

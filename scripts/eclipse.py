@@ -1,4 +1,5 @@
 """Draw the Helios banner. Run with --refresh in Actions, or without it for the original art."""
+from circuit import race
 from datetime import datetime, timedelta, timezone
 from html import escape
 import json
@@ -26,11 +27,11 @@ def contributions(today):
         repositories(privacy:PUBLIC, ownerAffiliations:[OWNER]) { totalCount }
         followers { totalCount }
         contributionsCollection(from:$start,to:$end) {
-        contributionCalendar { weeks { contributionDays { date contributionCount } } }
+        contributionCalendar { weeks { contributionDays { date contributionCount contributionLevel } } }
       } }
     }"""
-    variables = dict(login=USER, start=f'{today-timedelta(days=29)}T00:00:00Z',
-                     end=f'{today}T00:00:00Z')
+    variables = dict(login=USER, start=f'{today-timedelta(days=365)}T00:00:00Z',
+                     end=f'{today-timedelta(days=1)}T23:59:59Z')
     req = Request('https://api.github.com/graphql',
                   json.dumps(dict(query=query, variables=variables)).encode(),
                   {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Content-Type': 'application/json'})
@@ -40,7 +41,7 @@ def contributions(today):
         raise RuntimeError('Unable to read contribution calendar')
     user = data['data']['user']
     weeks = user['contributionsCollection']['contributionCalendar']['weeks']
-    return calendar(today, weeks), int(user['repositories']['totalCount']), int(user['followers']['totalCount'])
+    return calendar(today, weeks), int(user['repositories']['totalCount']), int(user['followers']['totalCount']), weeks
 
 
 def draw(counts=None, through=None):
@@ -152,7 +153,7 @@ def draw(counts=None, through=None):
     return '\n'.join(svg) + '\n'
 
 
-def telemetry(counts=None, through=None, repos=None, followers=None):
+def telemetry(counts=None, through=None, repos=None, followers=None, weeks=None):
     """The public fallback intentionally contains no invented GitHub metrics."""
     if counts is None:
         return """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="150" viewBox="0 0 1080 150">
@@ -166,8 +167,9 @@ def telemetry(counts=None, through=None, repos=None, followers=None):
     colors = ['#4effdd', '#5cbcff', '#cf89ff', '#ffad5b']
     cells = [(repos,'PUBLIC REPOS'),(followers,'FOLLOWERS'),(sum(counts),'CONTRIBUTIONS'),
              (sum(n>0 for n in counts),'ACTIVE DAYS')]
-    out = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="350" viewBox="0 0 1080 350">
-<title>GitHub activity in the last 28 complete days</title>
+    out = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="716" viewBox="0 0 1080 716">
+<title>Helios Racing · GitHub activity over 365 days and the last 28 days</title>''',
+           race(weeks, through), '''<g transform="translate(0 366)">
 <rect width="1080" height="350" rx="16" fill="#080e21"/>
 <g font-family="Menlo,Consolas,monospace">
 <text x="39" y="48" font-size="22" fill="#81f9ec">GITHUB  /  28 DAYS</text>''',
@@ -187,15 +189,15 @@ def telemetry(counts=None, through=None, repos=None, followers=None):
     for i in range(4):
         first = through - timedelta(days=27-7*i)
         out.append(f'<text x="{40+i*252}" y="328" fill="{colors[i]}" font-size="19">{first:%d %b}</text>')
-    out.append('</g></svg>')
+    out.append('</g></g></svg>')
     return '\n'.join(out) + '\n'
 
 
 if __name__ == '__main__':
     today = datetime.now(timezone.utc).date()
     through = today - timedelta(days=1)
-    counts, repos, followers = contributions(today) if '--refresh' in sys.argv else (None,None,None)
-    assets = {'helios': draw(counts, through), 'pulse': telemetry(counts, through, repos, followers)}
+    counts, repos, followers, weeks = contributions(today) if '--refresh' in sys.argv else (None,None,None,None)
+    assets = {'helios': draw(counts, through), 'pulse': telemetry(counts, through, repos, followers, weeks)}
     for name, art in assets.items():
         ElementTree.fromstring(art)
         (ROOT / f'assets/{name}.svg').write_text(art, encoding='utf-8')
