@@ -1,7 +1,6 @@
-"""Helios Racing. One lap of the last 365 completed UTC days."""
+"""One lap of the last 365 completed UTC days."""
 from datetime import timedelta
 from math import hypot
-from random import Random
 
 LEVELS = ('NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE')
 GREEN = ('#202e48', '#117457', '#0da776', '#29dc91', '#89ffb4')
@@ -89,41 +88,15 @@ CAR = """
 </g>"""
 
 
-def skyline():
-    rng = Random(7)
-    out = ['<circle cx="544" cy="62" r="111" fill="url(#aura)"/>',
-           '<circle cx="544" cy="62" r="44" fill="url(#sun)"/>']
-    for i in range(6):
-        out.append(f'<path d="M499 {49+7*i}h90" stroke="#322050" stroke-width="{1+i*.52}"/>')
-    for i in range(58):
-        x, y = rng.randrange(352, 757), rng.randrange(5, 66)
-        if abs(x-544) > 46:
-            out.append(f'<circle cx="{x}" cy="{y}" r=".9" fill="#ffedff" opacity=".7"/>')
-    for x in range(359, 744, 13):
-        y = rng.randint(44, 81) + (20 if abs(x-544) < 52 else 0)
-        if y < 90:
-            out.append(f'<path d="M{x} 91V{y}h12V91" fill="#10142f"/>')
-            for j in range(y+5, 88, 7):
-                out.append(f'<path d="M{x+3} {j}h7" stroke="#ad8cff" stroke-dasharray="2 3" opacity=".6"/>')
-    for x in (455, 621):
-        out.append(f'<path d="M{x-9} 91l9-60 9 60" fill="#0d1231" stroke="#eb9ede" stroke-width="2"/>')
-        for i in range(1, 6):
-            out.append(f'<path d="M{x-14*i} 87L{x} {48-i*3}L{x+14*i} 87" fill="none" stroke="#ffc0d7" opacity=".72"/>')
-    out.append('<path d="M340 88H750" stroke="#ff8859" stroke-width="2" stroke-dasharray="4 2"/>')
-    return ''.join(out)
-
-
 def race(weeks, through):
     cells = list(grid(weeks, through))
     path, samples = route(cells)
     length = samples[-1][2]
     total = sum(c[3] for c in cells)
     active = sum(c[3] > 0 for c in cells)
-    out = [f"""<g id="race" font-family="Menlo,Consolas,monospace">
+    out = [f"""<g id="race" transform="translate(0 -90)" font-family="Menlo,Consolas,monospace">
 <defs>
  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#201641"/><stop offset=".4" stop-color="#090f24"/><stop offset="1" stop-color="#080e21"/></linearGradient>
- <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff59e"/><stop offset=".44" stop-color="#ff8938"/><stop offset="1" stop-color="#ff287c"/></linearGradient>
- <radialGradient id="aura"><stop stop-color="#ec3766"/><stop offset="1" stop-color="#dc2586" stop-opacity="0"/></radialGradient>
  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9445"/><stop offset=".35" stop-color="#ff2526"/><stop offset="1" stop-color="#c40023"/></linearGradient>
  <linearGradient id="trim"><stop stop-color="#ff5036"/><stop offset=".49" stop-color="#ff6592"/><stop offset="1" stop-color="#64e5ff"/></linearGradient>
  <pattern id="flag" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#060e22"/><path d="M0 0h6v6H0zM6 6h6v6H6z" fill="#faf6ff"/></pattern>
@@ -134,16 +107,8 @@ def race(weeks, through):
  .parked {{display:none}}
  @media (prefers-reduced-motion:reduce) {{#race:not(:target) .moving {{display:none}} #race:not(:target) .parked {{display:inline}}}}
 </style>
-<rect width="1080" height="350" rx="16" fill="url(#night)"/>
-{skyline()}
-<path d="M24 91H1056" stroke="url(#trim)" stroke-width="2"/>
-<g transform="translate(34 23) skewX(-14)">
- <path d="M0 0h7v30H0zM11 0h10v30H11zM25 0h14v30H25z" fill="url(#red)"/>
- <text x="48" y="29" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" letter-spacing="-1" fill="white">HELIOS <tspan fill="#ff533b">RACING</tspan></text>
-</g>
-<text x="32" y="76" fill="#e4cdff" font-size="16" letter-spacing="2">MUMBAI STREET GP</text>
-<text x="1048" y="45" text-anchor="end" fill="#69ffbb" font-weight="bold" font-size="27">{total} CONTRIBUTIONS</text>
-<text x="1048" y="73" text-anchor="end" fill="#e4cdff" font-size="17">{active} ACTIVE DAYS / 365</text>"""]
+<rect y="90" width="1080" height="260" rx="16" fill="url(#night)"/>
+<path d="M28 91H1052" stroke="url(#trim)" stroke-width="2"/>"""]
     add = out.append
     for day, x, y, n, level in cells:
         if day.day == 1 and x < 990:
@@ -181,7 +146,7 @@ def race(weeks, through):
 </g></g>
 <path d="M28 292H1052" stroke="#303959"/>
 <rect x="32" y="311" width="36" height="24" fill="url(#flag)" transform="skewX(-8) translate(46 0)"/>
-<text x="84" y="329" fill="#bfcff2" font-size="17">CONTRIBUTION LAP  /  {through:%d %b %Y} UTC</text>
+<text x="84" y="329" fill="#bfcff2" font-size="17">{total} contributions · {active} active days · 365 days to {through:%d %b %Y}</text>
 <text x="833" y="329" fill="#bed0ef" font-size="17">Less</text>''')
     for i, color in enumerate(GREEN):
         add(f'<rect x="{886+i*21}" y="314" width="16" height="16" rx="3" fill="{color}"/>')

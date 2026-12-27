@@ -167,9 +167,9 @@ def telemetry(counts=None, through=None, repos=None, followers=None, weeks=None)
     colors = ['#4effdd', '#5cbcff', '#cf89ff', '#ffad5b']
     cells = [(repos,'PUBLIC REPOS'),(followers,'FOLLOWERS'),(sum(counts),'CONTRIBUTIONS'),
              (sum(n>0 for n in counts),'ACTIVE DAYS')]
-    out = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="716" viewBox="0 0 1080 716">
-<title>Helios Racing · GitHub activity over 365 days and the last 28 days</title>''',
-           race(weeks, through), '''<g transform="translate(0 366)">
+    out = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="626" viewBox="0 0 1080 626">
+<title>GitHub activity over 365 days and the last 28 days</title>''',
+           race(weeks, through), '''<g transform="translate(0 276)">
 <rect width="1080" height="350" rx="16" fill="#080e21"/>
 <g font-family="Menlo,Consolas,monospace">
 <text x="39" y="48" font-size="22" fill="#81f9ec">GITHUB  /  28 DAYS</text>''',

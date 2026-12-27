@@ -125,9 +125,9 @@ I developed an education assistant with Gemini and IBM tools for the UN's Qualit
 
 ## <img src="./assets/n6.svg" width="38" alt="06"> Runtime telemetry
 
-<a href="https://github.com/iamHelios04?tab=repositories"><img src="./assets/pulse.svg" width="100%" alt="Helios Racing car on a year of GitHub contributions, followed by my 28-day activity chart. Browse my repositories."></a>
+<a href="https://github.com/iamHelios04?tab=repositories"><img src="./assets/pulse.svg" width="100%" alt="Red racing car on a year of GitHub contributions, followed by my 28-day activity chart. Browse my repositories."></a>
 
-[Watch the animated lap](https://raw.githubusercontent.com/iamHelios04/iamHelios04/main/assets/pulse.svg#race) · [Play Helios Racing](https://helios-racing.onrender.com/)
+[Watch the animated lap](https://raw.githubusercontent.com/iamHelios04/iamHelios04/main/assets/pulse.svg#race)
 
 <details>
 <summary><code>$ read eclipse.log</code> &nbsp; How do the lap and the rays work?</summary>
